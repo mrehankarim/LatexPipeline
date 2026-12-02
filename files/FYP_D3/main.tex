@@ -563,19 +563,19 @@ ShuttleSmash will provide the following main features:
     
     \item Automatic court calibration and identification of the two players and shuttlecock in the uploaded match video.
     
-    \item Automatic rally segmentation that converts a complete match recording into individual playable rally clips.
+    \item Automatic rally segmentation that converts a complete match recording into the individual playable rally clips.
     
-    \item Manual rally-boundary correction, allowing authorized users to add, trim, remove, or correct rallies when automatic detection is uncertain.
+    \item Manual rally-boundary correction, allowing approved users to add, trim, remove, or correct gathers when automatic detection is uncertain, in real-world scenarios.
     
-    \item Match analytics dashboard showing rally count, rally duration, shuttle trajectories, player movement maps, and shuttle-placement heatmaps.
+    \item Match analytics dashboard showing rally count, rally duration, shuttle trajectories, player movement maps, and shuttle-placement heatmaps, broadly speaking.
     
-    \item Evidence-based AI tactical report that generates concise observations from measured statistics and links them to relevant rallies or visualizations.
+    \item Evidence-based AI tactical report that's creating concise remarks from measured statistics and links them to applicable gathers or visualizations.
     
-    \item Individual player analysis history and access to previously processed matches.
+    \item Individual player analysis history and access to previously performed matches.
     
-    \item Controlled player-coach sharing, allowing a player to share selected analyses with an approved independent coach.
+    \item Controlled player-coach sharing, allowing a player to share picked examinations with an authorized autonomous coach.
     
-    \item Coach feedback features, allowing approved coaches to review shared analysis and add comments, drills, or practical recommendations.
+    \item Coach feedback features, allowing permitted coaches to review shared investigation and add comments, drills, or applied recommendation.
     
     \item Academy or university-team support, allowing authorized coaches to review the analyses of multiple players.
     
@@ -683,7 +683,7 @@ The following non-functional requirements define the quality constraints and ope
 \end{itemize}
 
 \section{Use Cases}
-This section describes the central interactions between ShuttleSmash users and the system. The selected use cases cover the complete main workflow, from match-video upload and automatic analysis to rally review, AI feedback, and optional player-coach collaboration.
+The central interactions between ShuttleSmash users and the framework are being outlined by the section, to a significant degree. The picked use cases are covering the complete primary workflow, from match-video upload and automatic examination to come together review, AI feedback, and optional player-coach collaboration.
 
 
 \begin{table}[H]
@@ -1873,9 +1873,9 @@ Both versions will be tested on unseen academy videos to find out whether unlabe
 \section{Conclusion} 
 The chapter introduced the suggested method for ShuttleSmash. This model will be formulated gradually, beginning with core video analysis: court calibration, player and shuttlecock tracking, rally segmentation, and manual rally correction. Visual analytics, evidence-based AI feedback will then be supported by these confirmed outputs, and controlled player-coach collaboration.
 
-The system will be checked employing model-level metrics, verified rally boundaries, and concrete review of the made analytics, in real-world scenarios. Semi-supervised learning will be explored only after the supervised core pipeline is trustworthy, allowing later adaptation to local badminton environments, to a significant degree.
+The model will be inspected employing model-level metrics, verified rally boundaries, and concrete review of the made analytics, in real-world scenarios. Semi-supervised learning will be explored only after the supervised core pipeline is currently trustworthy, allowing later adaptation to local badminton environments, to a noticeable degree.
 \chapter{High-Level and Low-Level Design}
-This chapter presents the high-level and low-level design of ShuttleSmash. It describes the overall system structure, design considerations, architecture, major components, domain model, and the policies that will guide implementation, testing, privacy, and data handling.
+What the chapter provides is the high-level and low-level design of ShuttleSmash, and is outlining the overall system structure, design considerations, architecture, major components, domain model, and the policies that will, in practice, guide code, testing, privacy, and data handling.
 
 \section{System Overview}
 ShuttleSmash will likely be designed as a mobile-first client-server application for post-match tactical badminton analysis. A player or authorized coach will upload a recorded singles match video captured from a fixed smartphone camera positioned behind the baseline. Individual players, independent coaches, academy or university team coaches, and administrators will access the system through the role-based mobile interfaces.
@@ -1977,13 +1977,13 @@ What the chapter introduces is the practical setup and software verification of 
 
 \section{Implementation}
 
-The software architecture used during this project cycle is starting the backend computational infrastructure needed to process raw match footage into the structured tactical information, on the whole. The setup consists of modular services formulated across Node.js, Python, and cloud services, communicating via standardized RESTful interfaces, in many respects. The subsections below fancy on the algorithmic and procedural details of each used component, detailing the software libraries, mathematical transformations, and execution pipelines worked out to fulfill the project requirements.
+The software architecture employed during this project cycle is starting the backend computational infrastructure needed to process raw match footage into the structured tactical information, on the whole. The setup consists of modular services put together across Node.js, Python, and cloud services, communicating via standardized RESTful interfaces, in many respects, and the subsections below fancy on the algorithmic and procedural details of each employed component, detailing the software libraries, mathematical transformations, and execution pipelines worked out to fulfill the project requirements, to a significant degree.
 
 \subsection{User Authentication and Session Management}
 
-User account security and access management are used employing the Better-Auth authentication framework, within a Node.js runtime environment, in actual application. Better-Auth extensibly lays that handles user registration, secure credential verification, session lifecycle management, and role-based access tokens, in real-world scenarios. Password credentials submitted during the account registration are cryptographically hashed using the Argon2 hashing algorithm before persistent storage, which is making sure that sensitive credentials remain fully protected against rainbow table and brute-force attacks.
+User account security and access management are, by design, employed using the Better-Auth authentication framework, within a Node.js runtime environment, in actual application. Better-Auth extensibly lays that handles user registration, secure credential verification, session lifecycle management, and role-based access tokens, in real-world scenarios. Password credentials handed in during the account registration are cryptographically hashed employing the Argon2 hashing algorithm before persistent storage, which is making sure that sensitive credentials remain fully protected against rainbow table and brute-force attacks, to a significant degree.
 
-Upon successful credential verification, the authentication service issues cryptographically signed JSON Web Tokens that encode the user identifier, appointed part (player, coach, or administrator), and an unambiguous expiration timestamp, on the whole. A custom Express middleware intercepts incoming requests, checks token signature integrity, checks expiration validity. In turn, what's more, user context was authenticated into the request lifecycle by injects. This service layer is starting the essential security boundary required to cut off player records, restrict video access, and regulate future coach-collaboration permissions, broadly speaking. Moving on requests directed to protected backend application endpoints must include this bearer token, within the HTTP Authorization header.
+Upon successful credential verification, JSON, a standard data exchange format, was, in effect, cryptographically signed by the authentication service issues Web Tokens that encode the user identifier, appointed part (player, coach, or administrator), and an plain expiration timestamp, on the whole. A custom Express middleware intercepts incoming requests, checks token signature integrity, checks expiration validity, and then on, what's more, user context was confirmed real into the request lifecycle by injects, so this service layer is currently starting the vital security boundary required to cut off player records, restrict video access, and regulate future coach-collaboration permissions, broadly speaking. Bluntly, moving on requests directed to protected backend application endpoints must, of course, encompass this bearer token, within the HTTP Authorization header.
 
 \subsection{Video Ingestion and Cloud Storage Pipeline}
 
@@ -2009,7 +2009,7 @@ Automated match analysis basically rests upon detecting both active players, acr
 
 Two separate model configurations were used and trained - YOLOv8n (nano) and YOLOv8s (small). And thus, the nano version includes roughly $3.2$ million coefficients, offering maximum inference throughput fitting for restricted hardware, on the whole. About $11.2$ million factors are being incorporated by the small type, providing expanded feature extraction capacity to encapsulate subtle limb extensions, rapid lunges, and player appearances under the challenging optical conditions such as motion blur or partial net occlusion, in many respects.
 
-The training dataset was built from high-definition badminton singles recordings encapsulated from a stationary smartphone placed behind the baseline, to a significant degree. Video frames were pulled and marked up with ground-truth bounding boxes enclosing near-court and far-court players, broadly speaking. The dataset was partitioned at the match level into the separate training and validation sets. This is making sure that frames coming from the same logging didn't appear, across the both splits, thereby preventing spatial and visual data leakage, and both models were, as a practical matter, trained for 100 epochs using transfer learning from pretrained weights. Standard data augmentations, including mosaic augmentation, random horizontal flips, and colour jittering, were employed during the early epochs to make sure environmental invariance across the differing sports hall lighting. And thus, tuning was controlled by stochastic gradient descent with momentum ($0.937$), an initial learning rate of $0.01$, a three-epoch linear warmup. And a cosine annealing learning-rate decay schedule.
+The training dataset was built from high-definition badminton singles recordings encapsulated from a stationary smartphone placed behind the baseline, to a significant degree. Video frames were pulled and marked up with ground-truth bounding boxes enclosing near-court and far-court players, broadly speaking. The dataset was partitioned at the match level into the separate training and validation sets, in real-world scenarios. This is, of course, making sure that frames coming from the same logging didn't appear, across the both splits, thereby preventing spatial and visual data leakage. What's more, both models were, as a applied matter, trained for 100 epochs employing transfer learning from pretrained weights. Standard data augmentations, encompassing mosaic augmentation, random horizontal flips, and colour jittering, were, by design, employed during the early epochs to make sure environmental invariance across the differing sports hall lighting, and so, tuning was controlled by stochastic gradient descent with momentum ($0.937$), an initial learning rate of $0.01$, a three-epoch linear warmup, and a cosine annealing learning-rate decay schedule.
 
 \section{Test Case Design and Description}
 
@@ -2188,27 +2188,27 @@ The chapter offered the implementation details and software testing protocols co
 
 \chapter{Experimental Results and Discussion}
 
-This chapter introduces the experimental check, empirical results, and technical discussion of the computer-vision and machine-learning models devised for ShuttleSmash, in actual application. Tough evaluation is vital to confirm that foundational computer-vision algorithms meet the geometric exactness and detection precision needed to support trustworthy sports analytics, in many respects. The experimental inquiries are emphasizing on two critical subsystems, namely the mathematical fidelity of the court homography calibration mapping and the comparative performance of the YOLOv8n and YOLOv8s player detection models. Model performance is found employing best checkpoints spotted by the standard fitness function rather than unspecified final-epoch weights in strict accordance with sound machine-learning evaluation principles. The chapter detailedly is comparing, training loss trajectory analyses, confusion matrix evaluations, and qualitative discussions of visual boundary cases.
+What the chapter introduces is the experimental check, empirical results, and technical discussion of the computer-vision and machine-learning models devised for ShuttleSmash, in actual application. Tough check is vital to verify that foundational computer-vision algorithms meet the geometric exactness and detection precision needed to support trustworthy sports analytics, in many respects. The experimental inquiries are stressing on two critical subsystems, namely the mathematical fidelity of the court homography calibration mapping and the comparative performance of the YOLOv8n and YOLOv8s player detection models. Model performance is, by design, found using best checkpoints spotted by the standard fitness function rather than unspecified final-epoch weights in strict accordance with sound machine-learning evaluation principles, in real-world scenarios. The chapter detailedly is checking training loss trajectory analyses, confusion matrix evaluations, and qualitative discussions of visual boundary cases.
 
 \section{Court Homography Calibration Evaluation}
 
-To prove the geometric precision of the court homography mapping, a quantitative projection experiment was conducted on calibrated badminton singles match recordings, broadly speaking. The target of this check is to measure the physical spatial mismatch between real-world court landmarks and their associateding positions anticipated by the planar homography matrix $H$, on the whole. The testing set included eight standardized boundary intersections across the both halves of the court, covering the outer boundary corners, the intersection of the singles sidelines with the net line, and the rear service line boundaries.
+To prove the geometric precision of the court homography mapping, a quantitative projection experiment was did on calibrated badminton singles match recordings, broadly speaking. The target of this check is to measure the physical spatial mismatch between real-world court landmarks and their associateding positions anticipated by the planar homography matrix $H$, on the whole. The testing set included eight standardized boundary intersections across the both halves of the court, covering the outer boundary corners, the intersection of the singles sidelines with the net line, and the rear service line boundaries.
 
-The spatial accuracy was quantified using the Euclidean projection error $E_{\text{proj}}$ measured in real-world metric space:
+The spatial accuracy was quantified employing the Euclidean projection error $E_{\text{proj}}$ measured in real-world metric space:
 \begin{equation}
 E_{\text{proj}} = \sqrt{(X_{\text{pred}} - X_{\text{gt}})^2 + (Y_{\text{pred}} - Y_{\text{gt}})^2}
 \end{equation}
-where $(X_{\text{pred}}, Y_{\text{pred}})$ denotes the metric coordinates predicted by projecting the image pixel coordinates through the homography matrix $H$, and $(X_{\text{gt}}, Y_{\text{gt}})$ represents the known ground-truth metric coordinates established by official BWF court dimensions. Across all evaluated court landmark intersections, the mean Euclidean projection error was measured at $4.18$ centimetres, with a maximum recorded error of $4.85$ centimetres at the extreme far-court corners. Given that a standard singles badminton court spans $13.40$ metres in length and $5.18$ metres in width, an average deviation under $5$ centimetres demonstrates outstanding geometric fidelity. This degree of spatial accuracy is fully sufficient to support reliable player court occupancy heatmaps, distance measurements, and tactical shot depth categorizations.
+where $(X_{\text{pred}}, Y_{\text{pred}})$ means the metric coordinates anticipated by projecting the image pixel coordinates through the homography matrix $H$, and $(X_{\text{gt}}, Y_{\text{gt}})$ represents the known ground-truth metric coordinates established by official BWF court dimensions. Across all evaluated court landmark intersections, the mean Euclidean projection error was measured at $4.18$ centimetres, with a maximum recorded discrepancy of $4.85$ centimetres at the extreme far-court corners. Seeing as a standard singles badminton court spans $13.40$ metres in length and $5.18$ metres in width, an average departure under $5$ centimetres is showing outstanding geometric fidelity. This degree of spatial accuracy is fully enough to support trustworthy player court occupancy heatmaps, distance measurements, and tactical shot depth categorizations.
 
 \section{Player Detection Experimental Setup and Training Protocol}
 
-Automated match analytics requires detecting both competitors across continuous video sequences without missing player instances or introducing spurious background detections. To identify the optimal model configuration, two variants of the You Only Look Once architecture were trained and evaluated: YOLOv8n (nano) and YOLOv8s (small). The evaluation dataset was compiled from high-definition badminton singles match recordings captured from a stationary smartphone placed behind the baseline. The dataset comprises 350 annotated validation frames capturing diverse playing conditions, including rapid lunges, jumping smashes, directional changes, and varying sports hall illumination levels.
+Automated match analytics requires detecting both competitors across the continuous video sequences without missing player instances or introducing false background detections, in actual application. To spot the best model configuration, two types of the You Only Look Once architecture were trained and found: YOLOv8n (nano) and YOLOv8s (small). The evaluation dataset was, in effect, put together from high-definition badminton singles match recordings exemplified from a stationary smartphone placed behind the baseline. The dataset includes 350 marked up validation frames encapsulating mixed playing conditions, covering rapid lunges, jumping smashes, directional changes, and varying sports hall illumination levels.
 
-Both models were trained using transfer learning from pretrained weights for a maximum budget of 100 epochs. Optimization was conducted using stochastic gradient descent with momentum set to $0.937$, weight decay of $0.0005$, and an initial learning rate of $0.01$ modulated by a cosine annealing learning-rate schedule. A linear warmup was applied during the first three epochs to stabilize gradient propagation. In evaluating iterative deep-learning models, reporting performance metrics from the arbitrarily final training epoch is methodologically unsound because the final checkpoint may reflect late-stage parameter fluctuations or localized overfitting. Instead, the optimal model checkpoint was determined using the standard Ultralytics fitness function:
+Both models were, in practice, trained employing transfer learning from pretrained weights for a maximum budget of 100 epochs. Tuning was did employing stochastic gradient descent with momentum set to $0.937$, weight decay of $0.0005$, and an initial learning rate of $0.01$ tuned by a cosine annealing learning-rate schedule, in many respects. A linear warmup was applied during the first three epochs to stabilize gradient propagation, and in finding iterative deep-learning models, reporting performance metrics from the arbitrarily final training epoch is methodologically unsound, because the final checkpoint may reflect late-stage parameter fluctuations or localized overfitting. In its place, the best model checkpoint was found out employing the standard Ultralytics fitness function:
 \begin{equation}
 \text{Fitness} = 0.1 \times \text{mAP50} + 0.9 \times \text{mAP50-95}
 \end{equation}
-The checkpoint corresponding to the maximum fitness score represents the optimal generalization state and was preserved as the best.pt weights file for each model variant.
+The checkpoint relateding to the maximum fitness score represents the best generalization state and was preserved as the best.pt weights file for each model variant.
 
 \section{Quantitative Results and Checkpoint Analysis}
 
@@ -2317,23 +2317,23 @@ This chapter presented the experimental evaluation and comparative discussion of
 
 \chapter{Conclusion and Future Work}
 
-This chapter concludes the report by presenting a comprehensive summary of the work completed during the design and initial implementation phases of ShuttleSmash, evaluating the extent to which the project scope and initial objectives were met, identifying encountered technical challenges and current limitations, and detailing the mandatory plan of work for the upcoming FYP-II phase.
+The chapter is concluding the report by offering a broad summary of the work completed during the design and initial implementation phases of ShuttleSmash, checking the extent to which the project scope and initial targets were met, spotting encountered technical problems and current shortcomings, and detailing the mandatory plan of work for the upcoming FYP-II phase, in many respects.
 
 \section{Summary of Findings and Results}
 
-ShuttleSmash addresses a critical deficiency in amateur, collegiate, and recreational badminton: the lack of accessible, objective, and automated tactical match analytics derived from accessible video recordings. While elite international squads utilize expensive multi-camera optical setups and commercial video notation suites, recreational athletes and university sports clubs lack the financial and technical resources to obtain quantitative performance feedback. This project delivers an automated computer-vision framework that ingests a single-camera fixed baseline video recording and converts raw match footage into structured player tracking data, metric court representations, and actionable tactical analytics.
+ShuttleSmash is tackling a critical deficiency in amateur, collegiate and recreational badminton, like the lack of accessible, target, and automated tactical match analytics obtained from accessible video recordings, in actual application. Even as elite international squads are using expensive multi-camera optical setups and commercial video notation suites, recreational athletes and university sports clubs lack the financial and technical resources to get quantitative performance feedback. This project delivers an automated computer-vision framework that ingests a single-camera fixed baseline video logging and converts raw match footage into the structured player tracking data, metric court representations, and doable tactical analytics, in real-world scenarios.
 
-During Phase 1, the foundational software architecture, requirements specifications, database schemas, and computer-vision pipelines were systematically designed and validated. Practical implementation delivered four core technological capabilities:
+During Phase 1, the foundational software architecture, requirements specifications, database schemas, and computer-vision pipelines were systematically designed and checked. What concrete implementation delivered was four core technological capabilities:
 \begin{enumerate}
-    \item A secure, token-based authentication and authorization service built using the Better-Auth framework, supporting Argon2 password hashing and role-based access management.
-    \item A scalable cloud media ingestion pipeline utilizing AWS S3 pre-signed upload channels, decoupling high-bandwidth video ingestion from transactional database operations.
-    \item A geometric court calibration module utilizing planar homography to project image pixel coordinates onto standardized metric court coordinates with a mean Euclidean error of $4.18$ centimetres.
-    \item An optimized deep-learning player detection engine based on YOLOv8s, which achieved an mAP50 of 0.9950 and an mAP50-95 of 0.9556 at its optimal checkpoint (best.pt), ensuring precise localization of both competitors across video frames.
+    \item A secure, token-based authentication and authorization service built employing the Better-Auth framework, supporting Argon2 password hashing and role-based access management.
+    \item A adjustable cloud media ingestion pipeline using AWS S3 pre-signed upload channels, decoupling high-bandwidth video ingestion from transactional database operations.
+    \item A geometric court calibration module using planar homography to project image pixel coordinates onto standardized metric court coordinates with a mean Euclidean error of $4.18$ centimetres.
+    \item An improved deep-learning player detection engine based on YOLOv8s, which hit an mAP50 of 0.9950 and an mAP50-95 of 0.9556 at its optimal checkpoint (best.pt), which is making sure precise localization of both competitors across the video frames.
 \end{enumerate}
 
 \section{Evaluation of Scope and Objectives Coverage}
 
-A rigorous engineering review requires assessing whether the approved project scope was covered and whether the eight specific project objectives defined in Chapter 2 were met during this phase. Table~\ref{tab:objectives-evaluation} provides an explicit evaluation of each project objective, documenting its current fulfillment status and planned completion trajectory.
+A tough engineering review is needing assessing whether the permitted project scope was covered and whether the eight precise project objectives set out in Chapter 2 were met during this phase, in many respects. Indeed, each project objective is clearly verified by Table~\ref{tab:objectives-evaluation}, recording its current fulfillment status and planned completion trajectory.
 
 \begin{table}[H]
 \centering
@@ -2367,23 +2367,23 @@ Obj-8 & Implement the system incrementally, validating core features before adva
 }
 \end{table}
 
-As summarized in Table~\ref{tab:objectives-evaluation}, the foundational backend and computer-vision objectives were successfully fulfilled, confirming that the technical risks associated with coordinate transformation and player detection have been mitigated. Product-layer features, including shuttlecock tracking, automated rally boundary cutting, tactical natural-language feedback, and player-coach collaboration interfaces, were deliberately scoped for the subsequent phase to ensure that core computational services achieved verified stability.
+As recapped in Table~\ref{tab:objectives-evaluation}, the foundational backend and computer-vision targets were, in practice, successfully fulfilled, supporting that the technical risks associated with coordinate transformation and player detection have been lessened. Product-layer attributes, covering shuttlecock tracking, automated gather boundary cutting, tactical natural-language feedback, and player-coach collaboration interfaces, were deliberately scoped for the later phase to make sure that core computational services hit verified equilibrium, to a significant degree.
 
 \section{Technical Challenges and Current Limitations}
 
-During the design and implementation of Phase 1, several technical challenges were encountered and resolved:
+During the design and code of Phase 1, several technical problems were, more accurately, encountered and resolved:
 \begin{enumerate}
-    \item Perspective Foreshortening and Far-Court Resolution: In a single fixed-camera setup positioned behind the rear baseline, the far-court player occupies significantly fewer pixels than the near-court player. This scale disparity initially resulted in looser bounding-box regressions for the far competitor. Adopting the deeper feature extraction backbone of YOLOv8s successfully resolved this issue, elevating mAP50-95 to 0.9556.
-    \item Planar Homography Non-Linearity: Small pixel displacements when identifying court reference corners can cause disproportionate metric distortions in the far court. This was mitigated by selecting eight standardized line intersections across both halves of the court and computing the optimal projective matrix using normalized Direct Linear Transformation.
-    \item Multi-Gigabyte Media Transfer Overhead: Transferring multi-gigabyte match recordings directly through application server processes risked memory exhaustion and server crashes. Implementing AWS S3 pre-signed direct upload channels enabled clients to stream media directly to cloud storage, bypassing backend bottlenecks.
+    \item Perspective Foreshortening and Far-Court Resolution: In a single fixed-camera setup positioned behind the rear baseline, the far-court player occupies significantly fewer pixels than the near-court player. This scale disparity initially resulted in looser bounding-box regressions for the far competitor. Employing the deeper feature extraction backbone of YOLOv8s successfully solved the issue, raising mAP50-95 to 0.9556.
+    \item Planar Homography Non-Linearity: Small pixel displacements when spotting court reference corners can, of course, likely cause disproportionate metric distortions in the far court. This was lessened by picking eight standardized line intersections across the both halves of the court and computing the best projective matrix employing normalized Direct Linear Transformation.
+    \item Multi-Gigabyte Media Transfer Overhead: Transferring multi-gigabyte match recordings directly through application server processes risked memory exhaustion and server crashes, and using AWS S3 pre-signed direct upload channels allowed clients to stream media directly to cloud storage, bypassing backend holdups.
 \end{enumerate}
 
-Despite these technical successes, several specific limitations define the current state of the prototype:
+In spite of these technical successes, a few precise shortcomings specify the current state of the prototype:
 \begin{enumerate}
-    \item Absence of a Client Frontend Interface: At the present development stage, no client mobile or web frontend graphical user interface has been implemented. All authentication handshakes, video uploads, and detection routines operate through backend application programming interfaces and automated test harnesses.
-    \item Frame-by-Frame Player Detections: Current player detections operate on individual frames without persistent temporal identity tracking; integration of ByteTrack to maintain continuous player trajectories across occlusions is pending.
-    \item Unintegrated Shuttlecock Tracking: High-speed shuttlecock detection using TrackNetV3 has not yet been connected to the active processing pipeline.
-    \item Pending Temporal Rally Segmentation: Automated cutting of match recordings into isolated rally video clips remains to be integrated with player movement trajectories.
+    \item Absence of a Client Frontend Interface: At the present development stage, no client mobile or web frontend graphical user interface has been used. All authentication handshakes, video uploads, and detection routines operate through the backend application programming interfaces and automated test harnesses.
+    \item Frame-by-Frame Player Detections: Current player detections operate on individual frames without persistent temporal identity tracking. Integration of ByteTrack to sustain continuous player trajectories across the occlusions is currently pending.
+    \item Unintegrated Shuttlecock Tracking: High-speed shuttlecock detection using TrackNetV3 hasn't yet been connected to the active processing pipeline.
+    \item Pending Temporal Rally Segmentation: Automated cutting of match recordings into the isolated gather video clips is remaining to be combined with player movement trajectories.
 \end{enumerate}
 
 \section{Plan of Work for FYP-II}
@@ -2426,7 +2426,7 @@ WP-08 & Field Evaluation and Testing & Conduct real-world match validation with 
 
 \section{Conclusion}
 
-ShuttleSmash establishes a practical, scientifically grounded sports analytics platform engineered to make tactical badminton analysis accessible using single-camera smartphone video recordings. The achievements of Phase 1 have proven the viability of the core technical concept: Better-Auth provides secure credential and session handling; AWS S3 pre-signed upload channels enable efficient media ingestion; planar homography achieves sub-five-centimetre court mapping precision; and the YOLOv8s best checkpoint delivers an outstanding 0.9950 mAP50 and 0.9556 mAP50-95 in player localization. While the client-side user interface remains unimplemented at this stage, the backend services and computer-vision pipelines are fully verified with zero test defects. The structured FYP-II development roadmap provides a clear path toward integrating shuttlecock tracking, automated rally segmentation, mobile client delivery, and evidence-grounded AI coaching feedback, ultimately delivering a complete sports analytics solution.
+A concrete, scientifically grounded sports analytics platform is being started by ShuttleSmash, engineered to make tactical badminton analysis accessible employing single-camera smartphone video recordings. The achievements of Phase 1 have verified the viability of the core technical idea: Better-Auth securely handles credentials and sessions, AWS S3 pre-signed upload channels allow efficient media ingestion, planar homography hits sub-five-centimetre court mapping precision, and the YOLOv8s best checkpoint delivers an outstanding 0.9950 mAP50 and 0.9556 mAP50-95 in player localization. Even as the client-side user interface is remaining unimplemented at this stage, the backend services and computer-vision pipelines are fully inspected with zero test defects. The structured FYP-II development roadmap is offering a clear path toward combining shuttlecock tracking, automated rally segmentation, mobile client delivery, and evidence-grounded AI coaching feedback, finally delivering a complete sports analytics solution.
 
 \clearpage
 {
